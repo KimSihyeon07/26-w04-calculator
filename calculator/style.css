@@ -9,7 +9,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100dvh;
+    padding: 1rem;
     background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
 }
 
@@ -17,7 +18,7 @@ body {
     background-color: #ffffff;
     border-radius: 16px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-    width: 320px;
+    width: min(100%, 320px);
     overflow: hidden;
 }
 
@@ -32,25 +33,25 @@ body {
     justify-content: space-around;
     min-height: 100px;
     word-break: break-all;
-    word-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
 .previous-operand {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.68);
     font-size: 1rem;
     min-height: 1.2rem;
 }
 
 .current-operand {
     color: #ffffff;
-    font-size: 2rem;
+    font-size: clamp(1.6rem, 6vw, 2rem);
     font-weight: 600;
 }
 
 /* 버튼 그리드 영역 */
 .buttons {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
     background-color: #e5e5e5;
 }
@@ -59,10 +60,16 @@ body {
     cursor: pointer;
     font-size: 1.2rem;
     border: none;
-    outline: none;
     padding: 20px 0;
     background-color: #ffffff;
     transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:focus-visible {
+    outline: 2px solid #ff6b6b;
+    outline-offset: -3px;
+    position: relative;
+    z-index: 1;
 }
 
 .btn:active {
@@ -80,7 +87,7 @@ body {
 
 .btn.operator {
     background-color: #f1f3f5;
-    color: #ff6b6b;
+    color: #d94848;
     font-weight: 600;
 }
 
@@ -98,15 +105,25 @@ body {
 }
 
 .btn.equals {
-    background-color: #ff6b6b;
+    background-color: #d94848;
     color: #ffffff;
     font-weight: 600;
 }
 
 .btn.equals:hover {
-    background-color: #fa5252;
+    background-color: #c92a2a;
 }
 
 .span-two {
     grid-column: span 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn {
+        transition: none;
+    }
+
+    .btn:active {
+        transform: none;
+    }
 }
